@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://b4ituf1pp8kci"]
+
+[ext_resource type="PackedScene" uid="uid://bsg62ua06dv30" path="res://scenes/levels/level_1.tscn" id="1_0audm"]
+[ext_resource type="Material" path="res://data/materials/coin_outline_shader_material.tres" id="2_c7i2u"]
+[ext_resource type="PackedScene" uid="uid://cf768170pel40" path="res://scenes/platforms/moving_platform.tscn" id="3_ffl14"]
+[ext_resource type="PackedScene" uid="uid://bj3rr851ckuki" path="res://scenes/hazards/saw_hazard.tscn" id="4_2v5n2"]
+[ext_resource type="PackedScene" uid="uid://cmut35d5whvnf" path="res://scenes/hazards/spikes_hazard.tscn" id="5_7w6xq"]
+[ext_resource type="PackedScene" uid="uid://djow008puw0ov" path="res://scenes/platforms/crumbling_platform.tscn" id="6_k41ic"]
+
+[sub_resource type="Curve2D" id="Curve2D_6cau7"]
+resource_local_to_scene = true
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -224)
+}
+point_count = 2
+
+[sub_resource type="Curve2D" id="Curve2D_t2d7i"]
+resource_local_to_scene = true
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -192)
+}
+point_count = 2
+
+[node name="Level1Hard" unique_id=2012766312 instance=ExtResource("1_0audm")]
+
+[node name="CollectibleManager" parent="." index="10" unique_id=1204322976]
+material = ExtResource("2_c7i2u")
+
+[node name="MovingParts" type="Node2D" parent="." index="14" unique_id=1661475862]
+
+[node name="LiftMovingPlatform" parent="MovingParts" index="0" unique_id=1970137615 instance=ExtResource("3_ffl14")]
+position = Vector2(1312, 560)
+curve = SubResource("Curve2D_6cau7")
+
+[node name="SawHazard" parent="MovingParts" index="1" unique_id=1691559562 instance=ExtResource("4_2v5n2")]
+position = Vector2(896, 600)
+curve = SubResource("Curve2D_t2d7i")
+
+[node name="SpikesHazard" parent="MovingParts" index="2" unique_id=1575610046 instance=ExtResource("5_7w6xq")]
+position = Vector2(990, 480)
+
+[node name="CrumblingPlatform" parent="MovingParts" index="3" unique_id=1844093310 instance=ExtResource("6_k41ic")]
+position = Vector2(480, 544)
+
+[connection signal="body_entered" from="MovingParts/SawHazard/PathFollow2D/SawHazardArea" to="." method="_on_death_area_body_entered"]
+[connection signal="body_entered" from="MovingParts/SpikesHazard" to="." method="_on_death_area_body_entered"]
+
+[editable path="MovingParts/SawHazard"]

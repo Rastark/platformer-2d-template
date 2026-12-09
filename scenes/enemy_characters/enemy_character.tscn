@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://cp0mugwto4a68"]
+[gd_scene format=3 uid="uid://cp0mugwto4a68"]
 
 [ext_resource type="Script" uid="uid://6ff8h4mw3bw0" path="res://scenes/enemy_characters/enemy_character.gd" id="1_e7fqe"]
 [ext_resource type="SpriteFrames" uid="uid://dthq357p8p173" path="res://data/sprite_frames/enemies/slime_enemy_sprite_framestres.tres" id="2_j0bte"]
@@ -10,31 +10,31 @@ height = 64.0
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_j0bte"]
 size = Vector2(64, 64)
 
-[node name="EnemyCharacter" type="CharacterBody2D" groups=["Enemy"]]
+[node name="EnemyCharacter" type="CharacterBody2D" unique_id=753882660 groups=["Enemy"]]
 collision_layer = 8
 collision_mask = 5
 script = ExtResource("1_e7fqe")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=805526620]
 sprite_frames = ExtResource("2_j0bte")
 autoplay = "default"
 frame_progress = 0.10763652
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=568919926]
 shape = SubResource("CapsuleShape2D_j0bte")
 metadata/_edit_lock_ = true
 
-[node name="WallCheckRayCast" type="RayCast2D" parent="."]
+[node name="WallCheckRayCast" type="RayCast2D" parent="." unique_id=433173668]
 target_position = Vector2(3, 0)
 collision_mask = 4
 
-[node name="GroundCheckRayCast" type="RayCast2D" parent="."]
+[node name="GroundCheckRayCast" type="RayCast2D" parent="." unique_id=1910360088]
 target_position = Vector2(0, 40)
 collision_mask = 4
 
-[node name="Hitbox" type="Area2D" parent="."]
+[node name="Hitbox" type="Area2D" parent="." unique_id=1889774827]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1653183098]
 shape = SubResource("RectangleShape2D_j0bte")
 debug_color = Color(0.7796261, 0.43866628, 3.85046e-07, 0.41960785)
 

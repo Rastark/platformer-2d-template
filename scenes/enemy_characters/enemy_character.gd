@@ -7,15 +7,6 @@ extends CharacterBody2D
 ## Starting direction: -1 = left, 1 = right
 @export var direction := -1
 
-## Enemy Behavior - what happens when this enemy touches the player
-@export_group("Enemy Behavior")
-## If ON, touching this enemy hurts the player
-@export var hurts_player : bool = true
-## If ON, touching this enemy pushes the player back
-@export var pushes_player : bool = true
-## How hard the player gets pushed (only works if pushes_player is ON)
-@export_range(0.5, 3.0, 0.1) var push_strength : float = 1.0
-
 ## Enemy Character's Animated Sprite
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 ## Ray Cast used for wall detection
@@ -53,10 +44,6 @@ func _on_hitbox_body_entered(body: Node2D) -> void:
 	if not body.is_in_group("Player"):
 		return
 
-	# Push the player back if enabled
-	if pushes_player and body.has_method("apply_knockback"):
-		body.apply_knockback(global_position, push_strength)
-
-	# Hurt the player if enabled
-	if hurts_player and body.has_method("take_damage"):
+	# Hurt the player
+	if body.has_method("take_damage"):
 		body.take_damage()

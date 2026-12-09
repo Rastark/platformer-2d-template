@@ -1,0 +1,149 @@
+[gd_scene format=3 uid="uid://djow008puw0ov"]
+
+[ext_resource type="Texture2D" uid="uid://dea4cup44k3xo" path="res://assets/sprites/platforms/crumbling_platform_logs.png" id="1_logs"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(192, 26)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_detector"]
+size = Vector2(184, 8)
+
+[sub_resource type="Animation" id="Animation_reset"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprites:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprites:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CollisionShape2D:disabled")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_shake"]
+length = 0.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprites:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-3, 1), Vector2(3, 0), Vector2(-2, 1), Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_crumble"]
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprites:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(2, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 64)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprites:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CollisionShape2D:disabled")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_crumble"]
+_data = {
+&"RESET": SubResource("Animation_reset"),
+&"crumble": SubResource("Animation_crumble"),
+&"shake": SubResource("Animation_shake")
+}
+
+[node name="CrumblingPlatform" type="StaticBody2D" unique_id=1388210457]
+collision_layer = 4
+collision_mask = 0
+
+[node name="Sprites" type="Node2D" parent="." unique_id=902318774]
+
+[node name="LeftSprite2D" type="Sprite2D" parent="Sprites" unique_id=1170943325]
+position = Vector2(-64, 0)
+texture = ExtResource("1_logs")
+
+[node name="MiddleSprite2D" type="Sprite2D" parent="Sprites" unique_id=588013266]
+texture = ExtResource("1_logs")
+
+[node name="RightSprite2D" type="Sprite2D" parent="Sprites" unique_id=2041977613]
+position = Vector2(64, 0)
+texture = ExtResource("1_logs")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1530640812]
+position = Vector2(0, -19)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="PlayerDetectorArea" type="Area2D" parent="." unique_id=754120938]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerDetectorArea" unique_id=1219637704]
+position = Vector2(0, -36)
+shape = SubResource("RectangleShape2D_detector")
+
+[node name="CrumbleTimer" type="Timer" parent="." unique_id=371950886]
+wait_time = 0.8
+one_shot = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1683402271]
+libraries/ = SubResource("AnimationLibrary_crumble")
+
+[connection signal="body_entered" from="PlayerDetectorArea" to="CrumbleTimer" method="start" flags=6 unbinds=1]
+[connection signal="body_entered" from="PlayerDetectorArea" to="AnimationPlayer" method="play" flags=6 binds=["shake"] unbinds=1]
+[connection signal="timeout" from="CrumbleTimer" to="AnimationPlayer" method="play" binds=["crumble"]]

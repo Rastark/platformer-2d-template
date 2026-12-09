@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://sylyhk18yl4b"]
+[gd_scene format=3 uid="uid://sylyhk18yl4b"]
 
 [ext_resource type="Script" uid="uid://qwsocyrl2ixo" path="res://scenes/player_character/player_character.gd" id="1_4l8wl"]
 [ext_resource type="Texture2D" uid="uid://cwg77j6colree" path="res://assets/sprites/player_character/character_purple_hit.png" id="2_brvwx"]
@@ -13,7 +13,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("2_brvwx")
 }],
-"loop": true,
+"loop": 1,
 "name": &"hit",
 "speed": 5.0
 }, {
@@ -21,7 +21,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("3_tphbk")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle",
 "speed": 5.0
 }, {
@@ -29,7 +29,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("4_h02cf")
 }],
-"loop": true,
+"loop": 1,
 "name": &"jump",
 "speed": 5.0
 }, {
@@ -40,7 +40,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("6_aome0")
 }],
-"loop": true,
+"loop": 1,
 "name": &"walk",
 "speed": 5.0
 }]
@@ -49,29 +49,24 @@ animations = [{
 radius = 40.76
 height = 104.0
 
-[node name="PlayerCharacter" type="CharacterBody2D" groups=["Player"]]
+[node name="PlayerCharacter" type="CharacterBody2D" unique_id=1783285138 groups=["Player"]]
 collision_mask = 15
 script = ExtResource("1_4l8wl")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2036082601]
 sprite_frames = SubResource("SpriteFrames_iav0o")
 animation = &"walk"
 frame_progress = 0.081161916
 metadata/_edit_lock_ = true
 
-[node name="Camera2D" type="Camera2D" parent="."]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1930783608]
 limit_left = 0
 limit_top = 0
 limit_bottom = 720
 metadata/_edit_lock_ = true
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=494540498]
 position = Vector2(0, 13)
 shape = SubResource("CapsuleShape2D_s8va5")
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
-
-[node name="KnockbackTimer" type="Timer" parent="."]
-process_callback = 0
-wait_time = 0.25
-one_shot = true
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1507067614]

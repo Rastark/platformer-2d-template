@@ -1,4 +1,4 @@
-[gd_scene load_steps=23 format=4 uid="uid://bsg62ua06dv30"]
+[gd_scene format=4 uid="uid://bsg62ua06dv30"]
 
 [ext_resource type="PackedScene" uid="uid://sylyhk18yl4b" path="res://scenes/player_character/player_character.tscn" id="1_nsrm0"]
 [ext_resource type="Script" uid="uid://b6kdjibyfb8uh" path="res://scenes/levels/level_controller.gd" id="1_sk5k4"]
@@ -389,31 +389,31 @@ corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 
-[node name="Level1" type="Node2D" node_paths=PackedStringArray("player_spawn_marker")]
+[node name="Level1" type="Node2D" unique_id=10264753 node_paths=PackedStringArray("player_spawn_marker")]
 script = ExtResource("1_sk5k4")
 player_spawn_marker = NodePath("StartingPositionMarker")
 
-[node name="SkyParallax2D" type="Parallax2D" parent="."]
+[node name="SkyParallax2D" type="Parallax2D" parent="." unique_id=555280588]
 z_index = -10
 scroll_scale = Vector2(0, 0)
 repeat_size = Vector2(256, 256)
 repeat_times = 10
 
-[node name="SkyBackground" type="Sprite2D" parent="SkyParallax2D"]
+[node name="SkyBackground" type="Sprite2D" parent="SkyParallax2D" unique_id=1537189062]
 texture = ExtResource("7_oc4kc")
 centered = false
 
-[node name="HillsParallax2D" type="Parallax2D" parent="."]
+[node name="HillsParallax2D" type="Parallax2D" parent="." unique_id=823915637]
 z_index = -9
 scroll_scale = Vector2(0.2, 0.2)
 repeat_size = Vector2(255, 0)
 repeat_times = 10
 
-[node name="HillsBackground" type="Sprite2D" parent="HillsParallax2D"]
+[node name="HillsBackground" type="Sprite2D" parent="HillsParallax2D" unique_id=1100562967]
 texture = ExtResource("7_iwr0g")
 centered = false
 
-[node name="ForegroundParallax2D" type="Parallax2D" parent="."]
+[node name="ForegroundParallax2D" type="Parallax2D" parent="." unique_id=795294671]
 z_index = 4096
 scroll_scale = Vector2(1.2, 1.2)
 scroll_offset = Vector2(0, 579)
@@ -421,85 +421,84 @@ repeat_size = Vector2(255, 0)
 autoscroll = Vector2(10, 0)
 repeat_times = 10
 
-[node name="Sprite2D" type="Sprite2D" parent="ForegroundParallax2D"]
+[node name="Sprite2D" type="Sprite2D" parent="ForegroundParallax2D" unique_id=1224912296]
 texture = ExtResource("7_wtwp4")
 centered = false
 region_enabled = true
 region_rect = Rect2(0, 107.5, 255, 148)
 
-[node name="TerrainTileMapLayer" type="TileMapLayer" parent="."]
+[node name="TerrainTileMapLayer" type="TileMapLayer" parent="." unique_id=669283668]
 tile_map_data = PackedByteArray("AAACAAgAAAABAAoAAAADAAgAAAACAAoAAAAEAAgAAAACAAoAAAAFAAgAAAAFAAoAAAAMAAUAAAAQAAkAAAANAAUAAAARAAkAAAAOAAUAAAARAAkAAAAPAAUAAAAAAAoAAAAYAAgAAAACAAoAAAAZAAgAAAACAAoAAAAPAAgAAAABAAoAAAAQAAgAAAACAAoAAAARAAgAAAACAAoAAAASAAgAAAAFAAoAAAAWAAgAAAABAAoAAAAbAAgAAAAFAAoAAAAXAAgAAAACAAoAAAAaAAgAAAACAAoAAAAJAAgAAAABAAoAAAAKAAgAAAACAAoAAAALAAgAAAACAAoAAAAMAAgAAAAFAAoAAAA=")
 tile_set = SubResource("TileSet_oc4kc")
 
-[node name="PlayerCharacter" parent="." instance=ExtResource("1_nsrm0")]
+[node name="PlayerCharacter" parent="." unique_id=1838338850 instance=ExtResource("1_nsrm0")]
 position = Vector2(184, 451)
 collision_mask = 7
 
-[node name="DeathArea" type="Area2D" parent="." groups=["DeathAreas"]]
+[node name="DeathArea" type="Area2D" parent="." unique_id=1087262084 groups=["DeathAreas"]]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="DeathArea"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DeathArea" unique_id=1972507428]
 position = Vector2(1480, 646)
 shape = SubResource("SegmentShape2D_sk5k4")
 debug_color = Color(0.99167866, 0, 0.2684764, 0.41960785)
 
-[node name="Checkpoint" parent="." instance=ExtResource("4_mm8aj")]
+[node name="Checkpoint" parent="." unique_id=2022646100 instance=ExtResource("4_mm8aj")]
 position = Vector2(1165, 480)
 
-[node name="Goal" type="Area2D" parent="."]
+[node name="Goal" type="Area2D" parent="." unique_id=1473367153]
 position = Vector2(1754, 480)
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Goal"]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Goal" unique_id=907860973]
 sprite_frames = ExtResource("5_wtwp4")
 animation = &"active"
 autoplay = "active"
 metadata/_edit_lock_ = true
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Goal"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Goal" unique_id=1803495326]
 shape = SubResource("RectangleShape2D_gmpev")
 metadata/_edit_lock_ = true
 
-[node name="StartingPositionMarker" type="Marker2D" parent="."]
+[node name="StartingPositionMarker" type="Marker2D" parent="." unique_id=1654895799]
 position = Vector2(260, 466)
 
-[node name="ScoreManager" type="Node" parent="."]
+[node name="ScoreManager" type="Node" parent="." unique_id=1961701621]
 script = ExtResource("4_6761a")
 
-[node name="CollectibleManager" type="Node2D" parent="."]
+[node name="CollectibleManager" type="Node2D" parent="." unique_id=1204322976]
 script = ExtResource("6_oc4kc")
 
-[node name="Coin2" parent="CollectibleManager" instance=ExtResource("4_x42e6")]
+[node name="Coin2" parent="CollectibleManager" unique_id=1945310420 instance=ExtResource("4_x42e6")]
 position = Vector2(605, 487)
 
-[node name="Coin3" parent="CollectibleManager" instance=ExtResource("4_x42e6")]
+[node name="Coin3" parent="CollectibleManager" unique_id=1825695536 instance=ExtResource("4_x42e6")]
 position = Vector2(1042, 487)
 
-[node name="Coin4" parent="CollectibleManager" instance=ExtResource("4_x42e6")]
+[node name="Coin4" parent="CollectibleManager" unique_id=22238467 instance=ExtResource("4_x42e6")]
 position = Vector2(660, 365)
 
-[node name="Coin5" parent="CollectibleManager" instance=ExtResource("4_x42e6")]
+[node name="Coin5" parent="CollectibleManager" unique_id=302989376 instance=ExtResource("4_x42e6")]
 position = Vector2(760, 237)
 
-[node name="SilverCoinCollectible" parent="CollectibleManager" instance=ExtResource("8_dga24")]
+[node name="SilverCoinCollectible" parent="CollectibleManager" unique_id=1839669655 instance=ExtResource("8_dga24")]
 position = Vector2(900, 288)
 collision_layer = 1
 
-[node name="GoldCoinCollectible" parent="CollectibleManager" instance=ExtResource("9_qxy0u")]
+[node name="GoldCoinCollectible" parent="CollectibleManager" unique_id=2099455016 instance=ExtResource("9_qxy0u")]
 position = Vector2(1695, 489)
 collision_layer = 1
 
-[node name="EnemyManager" type="Node2D" parent="."]
+[node name="EnemyManager" type="Node2D" parent="." unique_id=2108633536]
 script = ExtResource("6_oc4kc")
 
-[node name="SlimeEnemyCharacter" parent="EnemyManager" instance=ExtResource("14_wtwp4")]
+[node name="SlimeEnemyCharacter" parent="EnemyManager" unique_id=188361080 instance=ExtResource("14_wtwp4")]
 position = Vector2(702, 480)
 
-[node name="LadybugEnemyCharacter" parent="EnemyManager" instance=ExtResource("15_iwr0g")]
+[node name="LadybugEnemyCharacter" parent="EnemyManager" unique_id=1070266563 instance=ExtResource("15_iwr0g")]
 position = Vector2(1750, 480)
-push_strength = 1.0
 
-[node name="UICanvasLayer" type="CanvasLayer" parent="."]
+[node name="UICanvasLayer" type="CanvasLayer" parent="." unique_id=111767539]
 
-[node name="ScorePanelContainer" type="PanelContainer" parent="UICanvasLayer"]
+[node name="ScorePanelContainer" type="PanelContainer" parent="UICanvasLayer" unique_id=1748542858]
 unique_name_in_owner = true
 offset_left = 16.0
 offset_top = 16.0
@@ -507,22 +506,22 @@ offset_right = 88.0
 offset_bottom = 56.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_nsrm0")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="UICanvasLayer/ScorePanelContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="UICanvasLayer/ScorePanelContainer" unique_id=1564227500]
 layout_mode = 2
 
-[node name="ScoreTextLabel" type="Label" parent="UICanvasLayer/ScorePanelContainer/HBoxContainer"]
+[node name="ScoreTextLabel" type="Label" parent="UICanvasLayer/ScorePanelContainer/HBoxContainer" unique_id=500831782]
 layout_mode = 2
 text = "Score:"
 
-[node name="ScorePointsLabel" type="Label" parent="UICanvasLayer/ScorePanelContainer/HBoxContainer"]
+[node name="ScorePointsLabel" type="Label" parent="UICanvasLayer/ScorePanelContainer/HBoxContainer" unique_id=508822634]
 unique_name_in_owner = true
 layout_mode = 2
 text = "0"
 
-[node name="UIOverlayCanvasLayer" type="CanvasLayer" parent="."]
+[node name="UIOverlayCanvasLayer" type="CanvasLayer" parent="." unique_id=1176370838]
 layer = 2
 
-[node name="WinScreen" type="Panel" parent="UIOverlayCanvasLayer"]
+[node name="WinScreen" type="Panel" parent="UIOverlayCanvasLayer" unique_id=1602314162]
 unique_name_in_owner = true
 visible = false
 anchors_preset = 15
@@ -531,7 +530,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="UIOverlayCanvasLayer/WinScreen"]
+[node name="VBoxContainer" type="VBoxContainer" parent="UIOverlayCanvasLayer/WinScreen" unique_id=847943066]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -545,30 +544,30 @@ offset_bottom = 25.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Label" type="Label" parent="UIOverlayCanvasLayer/WinScreen/VBoxContainer"]
+[node name="Label" type="Label" parent="UIOverlayCanvasLayer/WinScreen/VBoxContainer" unique_id=1113863540]
 layout_mode = 2
 text = "You've reached the goal!"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="HBoxContainer" type="HBoxContainer" parent="UIOverlayCanvasLayer/WinScreen/VBoxContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="UIOverlayCanvasLayer/WinScreen/VBoxContainer" unique_id=2029595723]
 layout_mode = 2
 alignment = 1
 
-[node name="FinalScoreTextLabel" type="Label" parent="UIOverlayCanvasLayer/WinScreen/VBoxContainer/HBoxContainer"]
+[node name="FinalScoreTextLabel" type="Label" parent="UIOverlayCanvasLayer/WinScreen/VBoxContainer/HBoxContainer" unique_id=1156656387]
 layout_mode = 2
 text = "Final Score:"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="FinalScorePointsLabel" type="Label" parent="UIOverlayCanvasLayer/WinScreen/VBoxContainer/HBoxContainer"]
+[node name="FinalScorePointsLabel" type="Label" parent="UIOverlayCanvasLayer/WinScreen/VBoxContainer/HBoxContainer" unique_id=1926043801]
 unique_name_in_owner = true
 layout_mode = 2
 text = "0"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[connection signal="died" from="PlayerCharacter" to="." method="_on_player_character_died"]
+[connection signal="died" from="PlayerCharacter" to="." method="_on_player_character_died" flags=3]
 [connection signal="body_entered" from="DeathArea" to="." method="_on_death_area_body_entered"]
 [connection signal="activated" from="Checkpoint" to="." method="_on_checkpoint_activated"]
 [connection signal="body_entered" from="Goal" to="." method="_on_goal_body_entered"]

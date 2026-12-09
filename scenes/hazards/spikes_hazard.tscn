@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://cmut35d5whvnf"]
+
+[ext_resource type="Texture2D" uid="uid://i16eqlijtltn" path="res://assets/sprites/spritesheets/spritesheet-tiles-default.png" id="1_tiles"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sp"]
+size = Vector2(56, 24)
+
+[node name="SpikesHazard" type="Area2D" unique_id=560322292]
+collision_layer = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=572512084]
+texture = ExtResource("1_tiles")
+region_enabled = true
+region_rect = Rect2(0, 455, 64, 64)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1860051946]
+position = Vector2(0, 18)
+shape = SubResource("RectangleShape2D_sp")

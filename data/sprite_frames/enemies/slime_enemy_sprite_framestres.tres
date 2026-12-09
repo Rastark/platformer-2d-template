@@ -1,4 +1,4 @@
-[gd_resource type="SpriteFrames" load_steps=4 format=3 uid="uid://dthq357p8p173"]
+[gd_resource type="SpriteFrames" format=3 uid="uid://dthq357p8p173"]
 
 [ext_resource type="Texture2D" uid="uid://2icuphg2w4j" path="res://assets/sprites/spritesheets/spritesheet-enemies-default.png" id="1_umw1g"]
 
@@ -19,7 +19,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_mwh5g")
 }],
-"loop": true,
+"loop": 1,
 "name": &"default",
 "speed": 5.0
 }]

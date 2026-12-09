@@ -1,6 +1,5 @@
-[gd_scene load_steps=2 format=3 uid="uid://c1uqgu0uf0j85"]
+[gd_scene format=3 uid="uid://c1uqgu0uf0j85"]
 
 [ext_resource type="PackedScene" uid="uid://cp0mugwto4a68" path="res://scenes/enemy_characters/enemy_character.tscn" id="1_5nwhm"]
 
-[node name="SlimeEnemyCharacter" instance=ExtResource("1_5nwhm")]
-hurts_player = false
+[node name="SlimeEnemyCharacter" unique_id=388501185 instance=ExtResource("1_5nwhm")]

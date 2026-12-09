@@ -2,6 +2,8 @@
 
 A simple 2D platformer template for Level Design students. Build your own levels without writing code!
 
+> Updated for **Godot 4.7.2**. Open it with the 4.7.2 editor (standard build).
+
 ---
 
 ## Quick Start (5 Steps)
@@ -20,29 +22,26 @@ A simple 2D platformer template for Level Design students. Build your own levels
 |-------|----------|---------|
 | **level_1.tscn** | `scenes/levels/` | The main level - this is where you design! |
 | **player_character.tscn** | `scenes/player_character/` | The player (already placed in level) |
-| **slime_enemy_character.tscn** | `scenes/enemy_characters/` | Enemy that pushes you back |
-| **ladybug_enemy_character.tscn** | `scenes/enemy_characters/` | Enemy that hurts AND pushes you |
+| **slime_enemy_character.tscn** | `scenes/enemy_characters/` | Slow patrolling enemy. Touching it kills the player |
+| **ladybug_enemy_character.tscn** | `scenes/enemy_characters/` | Slower patrolling enemy with a different sprite. Touching it kills the player |
 | **bronze/silver/gold_coin_collectible.tscn** | `scenes/collectibles/coins/` | Coins worth 1, 5, or 10 points |
 | **checkpoint_flag_triggerable_area.tscn** | `scenes/triggerable_areas/` | Saves your progress |
+| **moving_platform.tscn** | `scenes/platforms/` | Platform that follows a drawn path and carries the player. Uses Kenney's stone pieces from `assets/sprites/platforms/` |
+| **crumbling_platform.tscn** | `scenes/platforms/` | Log bridge that shakes when the player lands on it and falls after `CrumbleTimer` runs out. Built with editor signal connections only |
+| **saw_hazard.tscn** | `scenes/hazards/` | Saw that patrols a path. Touching it kills the player, like a DeathArea |
+| **spikes_hazard.tscn** | `scenes/hazards/` | Static spikes. Touching them kills the player, like a DeathArea |
+| **level_1_moving_parts.tscn** | `scenes/levels/` | Level 1 plus one of each moving part (crumbling bridge included) and outlined coins (press F6 to play it) |
+| **outline_stroke.gdshader** | `shaders/` | Outline shader, used by `coin_outline_shader_material.tres` in `data/materials/` |
 
 ---
 
 ## Values You Can Change (Inspector)
-
-### Player Character
-| Property | What It Does | Safe Range |
-|----------|--------------|------------|
-| `knockback_strength` | How hard enemies push you | 100-1000 |
-| `knockback_duration` | How long the push lasts | 0.1-1.0 seconds |
 
 ### Enemy Character
 | Property | What It Does | Safe Range |
 |----------|--------------|------------|
 | `speed` | How fast the enemy moves | 50-300 |
 | `direction` | Starting direction (-1=left, 1=right) | -1 or 1 |
-| `hurts_player` | Does touching this enemy hurt you? | ON/OFF |
-| `pushes_player` | Does touching this enemy push you? | ON/OFF |
-| `push_strength` | How hard this enemy pushes | 0.5-3.0 |
 
 ### Collectible (Coins)
 | Property | What It Does | Safe Range |
@@ -70,6 +69,17 @@ A simple 2D platformer template for Level Design students. Build your own levels
 2. Drag a coin scene into your level
 3. Position it where players can reach it
 
+### Placing Many Items Fast (Scene Paint, Godot 4.7)
+1. Select a coin (or enemy) scene in the FileSystem panel
+2. Select `CollectibleManager` (or `EnemyManager`) in the Scene tree
+3. Press **B** in the 2D view and click/drag to paint instances
+
+### Adding Moving Parts
+1. Drag `moving_platform.tscn` or `saw_hazard.tscn` into your level
+2. Right-click it → **Editable Children** to change its path or the `AnimationPlayer` speed
+3. Edit the purple path in the viewport: the platform/saw follows it, back and forth
+4. For saws and spikes: connect the Area2D's `body_entered` signal to the level root's `_on_death_area_body_entered`, like the DeathArea
+
 ### Adding Checkpoints
 1. Navigate to `scenes/triggerable_areas/`
 2. Drag `checkpoint_flag_triggerable_area.tscn` into your level
@@ -83,12 +93,14 @@ A simple 2D platformer template for Level Design students. Build your own levels
 
 ## Enemy Types
 
-| Enemy | Behavior | Use For |
-|-------|----------|---------|
-| **Slime** | Pushes only (no damage) | Obstacles, bouncy hazards |
-| **Ladybug** | Hurts + Pushes | Dangerous enemies |
+Both enemies share `enemy_character.tscn`: they patrol, turn around at walls and ledges, and kill the player on contact. They only differ in sprite and `speed`.
 
-You can create your own variants by duplicating an enemy scene and changing its properties!
+| Enemy | Speed |
+|-------|-------|
+| **Slime** | 100 |
+| **Ladybug** | 80 |
+
+You can create your own variants by duplicating an enemy scene and changing its sprite and speed!
 
 ---
 
@@ -112,6 +124,8 @@ platformer-2d-template/
 │   ├── collectibles/ # Coins and items
 │   ├── enemy_characters/ # Enemy types
 │   ├── levels/       # Your levels!
+│   ├── hazards/      # Saws and spikes
+│   ├── platforms/    # Moving platforms
 │   ├── player_character/ # The player
 │   └── triggerable_areas/ # Checkpoints
 └── scripts/          # Code (don't edit)
@@ -121,10 +135,13 @@ platformer-2d-template/
 
 ## Controls
 
-| Key | Action |
-|-----|--------|
-| **Arrow Keys** or **WASD** | Move left/right |
-| **Space** or **W** or **Up** | Jump |
+| Input Map action | Keys | Gamepad |
+|------------------|------|---------|
+| `move_left` | **A**, **Left** | D-pad left, left stick |
+| `move_right` | **D**, **Right** | D-pad right, left stick |
+| `jump` | **Space**, **W**, **Up** | Bottom face button (Xbox A, Sony Cross) |
+
+To add or change a binding, open **Project → Project Settings → Input Map** and press **+** next to the action. No code needed.
 
 ---
 
@@ -134,3 +151,16 @@ platformer-2d-template/
 - **Player falls through floor?** Check that platforms are on the `Terrain` layer
 - **Enemies don't move?** They need to be placed on platforms
 - **Coins don't work?** Make sure they're in the `Collectibles` group
+
+---
+
+## Coin Outline
+
+In `level_1_moving_parts.tscn` the coins have an outline, so they stand out as rewards.
+
+- The material is set on **CollectibleManager** (Inspector > CanvasItem > Material).
+- Every coin scene has **Use Parent Material** turned on, so any coin you place under CollectibleManager gets the outline.
+- Change `line_color` and `line_thickness` in the material's **Shader Parameters**.
+- The coins use their own sprites, in `assets/sprites/collectibles/coins/` (from Kenney's New Platformer Pack, CC0, see `assets/sprites/collectibles/License.txt`).
+
+Shader: "2D outline stroke" by hancan, from GDQuest's free shader library, via https://godotshaders.com/shader/2d-outline-stroke/ (MIT). Updated for Godot 4: `hint_color` replaced with `source_color`.

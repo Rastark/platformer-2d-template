@@ -1,26 +1,19 @@
-[gd_scene load_steps=7 format=3 uid="uid://d3bi8xdsrkt10"]
+[gd_scene format=3 uid="uid://d3bi8xdsrkt10"]
 
 [ext_resource type="Script" uid="uid://ddxni7yty5cwc" path="res://scenes/collectibles/collectible.gd" id="1_2fame"]
-[ext_resource type="Texture2D" uid="uid://i16eqlijtltn" path="res://assets/sprites/spritesheets/spritesheet-tiles-default.png" id="1_a5mbw"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_sk5k4"]
-atlas = ExtResource("1_a5mbw")
-region = Rect2(1040, 65, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_oc4kc"]
-atlas = ExtResource("1_a5mbw")
-region = Rect2(1105, 65, 64, 64)
+[ext_resource type="Texture2D" uid="uid://dxky5kpq51kh7" path="res://assets/sprites/collectibles/coins/coin_bronze.png" id="1_front"]
+[ext_resource type="Texture2D" uid="uid://cps8upsfdlhd1" path="res://assets/sprites/collectibles/coins/coin_bronze_side.png" id="2_side"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_s8va5"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_sk5k4")
+"texture": ExtResource("1_front")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_oc4kc")
+"texture": ExtResource("2_side")
 }],
-"loop": true,
+"loop": 1,
 "name": &"default",
 "speed": 5.0
 }]
@@ -28,22 +21,24 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6761a"]
 size = Vector2(39, 46)
 
-[node name="Collectible" type="Area2D" groups=["Collectibles"]]
+[node name="Collectible" type="Area2D" unique_id=1973287525 groups=["Collectibles"]]
+use_parent_material = true
 collision_layer = 2
 script = ExtResource("1_2fame")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1387525038]
+use_parent_material = true
 sprite_frames = SubResource("SpriteFrames_s8va5")
 autoplay = "default"
 frame_progress = 0.5047907
 metadata/_edit_lock_ = true
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1627048821]
 position = Vector2(-0.5, 2)
 shape = SubResource("RectangleShape2D_6761a")
 debug_color = Color(0.23529412, 1, 0, 0.41960785)
 metadata/_edit_lock_ = true
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=899385816]
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

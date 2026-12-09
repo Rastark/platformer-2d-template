@@ -1,25 +1,18 @@
-[gd_resource type="SpriteFrames" load_steps=4 format=3 uid="uid://1lvr0qi3yy8t"]
+[gd_resource type="SpriteFrames" format=3 uid="uid://1lvr0qi3yy8t"]
 
-[ext_resource type="Texture2D" uid="uid://i16eqlijtltn" path="res://assets/sprites/spritesheets/spritesheet-tiles-default.png" id="1_myylq"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_uemkg"]
-atlas = ExtResource("1_myylq")
-region = Rect2(0, 130, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_57dx7"]
-atlas = ExtResource("1_myylq")
-region = Rect2(65, 130, 64, 64)
+[ext_resource type="Texture2D" uid="uid://u60rhfmjmpip" path="res://assets/sprites/collectibles/coins/coin_gold.png" id="1_front"]
+[ext_resource type="Texture2D" uid="uid://ni7c4ld1p3j6" path="res://assets/sprites/collectibles/coins/coin_gold_side.png" id="2_side"]
 
 [resource]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_uemkg")
+"texture": ExtResource("1_front")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_57dx7")
+"texture": ExtResource("2_side")
 }],
-"loop": true,
+"loop": 1,
 "name": &"default",
 "speed": 5.0
 }]
